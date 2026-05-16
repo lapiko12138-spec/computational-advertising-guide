@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN" data-page="formulas" data-chapter-id="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>公式卡片 · 计算广告学习站</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <section class="page-header">
+        <p class="eyebrow">Formula Reference</p>
+        <h1>公式卡片</h1>
+        <p>只整理原书中对后续学习有结构性作用的公式和少量补充理解公式。长公式支持横向滚动。</p>
+      </section>
+      <section class="filters">
+        <select data-filter="chapter"><option value="">全部章节</option><option value='ch01'>第1章 在线广告综述</option><option value='ch02'>第2章 计算广告基础</option><option value='ch03'>第3章 在线广告产品概览</option><option value='ch04'>第4章 合约广告</option><option value='ch05'>第5章 搜索广告与竞价广告</option><option value='ch06'>第6章 程序化交易广告</option><option value='ch07'>第7章 数据加工与交易</option><option value='ch08'>第8章 信息流与原生广告</option><option value='ch09'>第9章 计算广告技术概览</option><option value='ch10'>第10章 基础知识准备</option><option value='ch11'>第11章 合约广告核心技术</option><option value='ch12'>第12章 受众定向核心技术</option><option value='ch13'>第13章 竞价广告核心技术</option><option value='ch14'>第14章 点击率预测模型</option><option value='ch15'>第15章 程序化交易核心技术</option><option value='ch16'>第16章 其他广告相关技术</option></select>
+        <select data-filter="category"><option value="">全部类别</option><option>收入优化</option><option>优化框架</option><option>信息检索</option><option>优化方法</option><option>CTR 预测</option><option>探索与利用</option></select>
+        <select data-filter="difficulty"><option value="">全部难度</option><option>基础</option><option>中等</option><option>较高</option></select>
+        <select data-filter="source"><option value="">全部来源</option><option>原书核心</option><option>补充理解</option></select>
+      </section>
+      <section class="formula-grid" id="filterable-list">
+      <article class="formula-card" data-chapter="ch02" data-category="收入优化" data-difficulty="基础" data-source="原书核心">
+        <div class="card-kicker">2.3.1 · 收入优化 · 原书核心</div>
+        <h3>eCPM 收入分解</h3>
+        <div class="math-block">\[eCPM = r(a,u,c)=\mu(a,u,c)\cdot v(a,u,c)\]</div>
+        <p>一次展示的期望收益不是只看会不会点，还要看点击之后的价值。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>排序广告候选、理解 CPC/CPM/CPA 的职责分工。</p></div>
+          <div><b>常见误区</b><p>把 CTR 排序直接等同于广告收入排序，忽略点击价值。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(a\)</td><td>广告</td></tr><tr><td>\(u\)</td><td>用户</td></tr><tr><td>\(c\)</td><td>上下文</td></tr><tr><td>\(\mu\)</td><td>点击率</td></tr><tr><td>\(v\)</td><td>点击价值</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>CTR</span><span class='pill'>click value</span><span class='pill'>auction-based advertising</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch02" data-category="优化框架" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">2.3 · 优化框架 · 原书核心</div>
+        <h3>广告展示上的利润优化框架</h3>
+        <div class="math-block">\[\max \sum_i (r_i-q_i),\quad s.t.\ \sum_i d_{ik}\le D_k\]</div>
+        <p>计算广告的核心不是单点点击率，而是在业务约束下最大化整体收益。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>合约量约束、展示分配、询价优化。</p></div>
+          <div><b>常见误区</b><p>只优化某次展示的局部效果，不看量、成本和约束。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(r_i\)</td><td>第 i 次展示的收入</td></tr><tr><td>\(q_i\)</td><td>第 i 次展示的成本</td></tr><tr><td>\(d_{ik}\)</td><td>展示对约束 k 的消耗</td></tr><tr><td>\(D_k\)</td><td>约束 k 的总量</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>GD</span><span class='pill'>online allocation</span><span class='pill'>call out optimization</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch10" data-category="信息检索" data-difficulty="基础" data-source="原书核心">
+        <div class="card-kicker">10.1.2 · 信息检索 · 原书核心</div>
+        <h3>IDF</h3>
+        <div class="math-block">\[IDF(m)=\log\frac{N}{DF(m)}\]</div>
+        <p>越少见的词，越能区分文档；越常见的词，区分能力越弱。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>广告检索、关键词相关性、文本特征权重。</p></div>
+          <div><b>常见误区</b><p>把高频词直接当成更重要的词，忽略其区分度。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(N\)</td><td>文档总数</td></tr><tr><td>\(DF(m)\)</td><td>包含词 m 的文档数</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>TF</span><span class='pill'>VSM</span><span class='pill'>IR</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch10" data-category="优化方法" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">10.2.1 · 优化方法 · 原书核心</div>
+        <h3>带约束优化问题</h3>
+        <div class="math-block">\[\min f(x),\quad g(x)\le 0,\quad h(x)=0\]</div>
+        <p>广告系统的很多问题都不是自由优化，而是在预算、库存、频次、成本下优化。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>合约广告在线分配、DSP 出价、询价优化。</p></div>
+          <div><b>常见误区</b><p>把约束当成实现细节，而不是模型定义的一部分。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(f(x)\)</td><td>目标函数</td></tr><tr><td>\(g(x)\)</td><td>不等式约束</td></tr><tr><td>\(h(x)\)</td><td>等式约束</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>constrained optimization</span><span class='pill'>online allocation</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch10" data-category="优化方法" data-difficulty="基础" data-source="补充理解">
+        <div class="card-kicker">10.2.3 · 优化方法 · 补充理解</div>
+        <h3>梯度下降更新</h3>
+        <div class="math-block">\[x_{t+1}=x_t-\eta\nabla f(x_t)\]</div>
+        <p>沿着让目标函数下降最快的局部方向，一步步移动参数。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>LR、DNN、CTR 模型训练。</p></div>
+          <div><b>常见误区</b><p>只记公式，不理解学习率和特征尺度会影响收敛。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(x_t\)</td><td>第 t 步参数</td></tr><tr><td>\(\eta\)</td><td>学习率</td></tr><tr><td>\(\nabla f\)</td><td>目标函数梯度</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>gradient descent</span><span class='pill'>SGD</span><span class='pill'>LR</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch14" data-category="CTR 预测" data-difficulty="基础" data-source="原书核心">
+        <div class="card-kicker">14.1.1 · CTR 预测 · 原书核心</div>
+        <h3>点击事件的二项分布表达</h3>
+        <div class="math-block">\[p(h)=\mu^h(1-\mu)^{1-h}\]</div>
+        <p>CTR 预测先把点击看成一个概率事件，再估计这个概率。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>点击率统计、平滑、贝叶斯估计。</p></div>
+          <div><b>常见误区</b><p>把单个用户的一次点击当成确定行为，而不是概率建模对象。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(h\)</td><td>是否点击，通常取 0 或 1</td></tr><tr><td>\(\mu\)</td><td>点击率</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>CTR</span><span class='pill'>LR</span><span class='pill'>CoEC</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch14" data-category="CTR 预测" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">14.1.1 · CTR 预测 · 原书核心</div>
+        <h3>逻辑回归点击率模型</h3>
+        <div class="math-block">\[p(h\mid a,u,c)=\sigma\left((2h-1)w^T x(a,u,c)\right)\]</div>
+        <p>把广告、用户和上下文的特征加权后映射成点击概率。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>广告候选排序、DSP 估价、基线 CTR 模型。</p></div>
+          <div><b>常见误区</b><p>认为 LR 简单就不重要；实际工业系统常把它作为基线或特征来源。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(x(a,u,c)\)</td><td>广告、用户、上下文组合上的特征向量</td></tr><tr><td>\(w\)</td><td>模型参数</td></tr><tr><td>\(\sigma\)</td><td>sigmoid 函数</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>LR</span><span class='pill'>CTR</span><span class='pill'>DNN</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch14" data-category="CTR 预测" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">14.1.4 · CTR 预测 · 原书核心</div>
+        <h3>点击率偏差模型</h3>
+        <div class="math-block">\[\mu_{bias}(u,c)=P_{bias}(h=1\mid u,c)\]</div>
+        <p>有些点击倾向来自位置、用户或场景，而不是广告本身，需要单独识别。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>CTR 校正、动态特征、模型评测。</p></div>
+          <div><b>常见误区</b><p>把所有 AUC 提升都归因于广告相关性提升。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(u\)</td><td>用户</td></tr><tr><td>\(c\)</td><td>上下文</td></tr><tr><td>\(\mu_{bias}\)</td><td>与广告无关的偏差点击倾向</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>AUC</span><span class='pill'>CTR</span><span class='pill'>CoEC</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch14" data-category="CTR 预测" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">14.1.4 · CTR 预测 · 原书核心</div>
+        <h3>CoEC</h3>
+        <div class="math-block">\[CoEC=\frac{\sum_i h_i}{\sum_i EC_i}\]</div>
+        <p>用实际点击与期望点击的比值衡量反馈是否超出预期。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>动态点击反馈、长尾特征平滑。</p></div>
+          <div><b>常见误区</b><p>把短期噪声当作稳定兴趣信号。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(h_i\)</td><td>实际点击</td></tr><tr><td>\(EC_i\)</td><td>期望点击</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>EC</span><span class='pill'>CTR</span><span class='pill'>frequency capping</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch14" data-category="CTR 预测" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">14.2.1 · CTR 预测 · 原书核心</div>
+        <h3>二阶因子分解机</h3>
+        <div class="math-block">\[\hat y=w_0+\sum_i w_ix_i+\sum_{i<j}\langle v_i,v_j\rangle x_ix_j\]</div>
+        <p>用低维向量描述特征组合，避免显式枚举所有交叉特征。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>稀疏广告特征上的 CTR 预测。</p></div>
+          <div><b>常见误区</b><p>把 FM 只当作模型名，不理解它解决的是组合特征爆炸。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(x_i\)</td><td>第 i 个特征</td></tr><tr><td>\(v_i\)</td><td>第 i 个特征的隐向量</td></tr><tr><td>\(\langle v_i,v_j\rangle\)</td><td>两个特征隐向量的内积</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>FM</span><span class='pill'>LR</span><span class='pill'>GBDT</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch14" data-category="探索与利用" data-difficulty="较高" data-source="原书核心">
+        <div class="card-kicker">14.3.3 · 探索与利用 · 原书核心</div>
+        <h3>上下文 Bandit 的线性回报表达</h3>
+        <div class="math-block">\[E[r\mid a,u,c]=x(a,u,c)^T\theta_a\]</div>
+        <p>探索不再只面对一组广告，而是在广告、用户、上下文空间里做选择。</p>
+        
+        <div class="formula-detail-grid">
+          <div><b>使用场景</b><p>探索与利用、新广告冷启动、推荐广告排序。</p></div>
+          <div><b>常见误区</b><p>以为探索只是随机留一点流量，没有考虑上下文结构。</p></div>
+        </div>
+        <table class="symbol-table"><tbody><tr><td>\(x(a,u,c)\)</td><td>动作、用户、上下文组合特征</td></tr><tr><td>\(\theta_a\)</td><td>动作 a 的参数</td></tr></tbody></table>
+    
+        <div class="pill-row"><span class='pill'>MAB</span><span class='pill'>UCB</span><span class='pill'>E&amp;E</span></div>
+      </article>
+    </section>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

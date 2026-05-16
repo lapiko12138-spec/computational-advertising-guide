@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch05">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第5章 搜索广告与竞价广告 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第5章 · 原书 p.53-77 · PDF 85-109</p>
+          <h1>搜索广告与竞价广告</h1>
+          <p>从搜索广告进入位置拍卖、机制设计和竞价广告网络。</p>
+          <div class="chapter-meta">
+            <span>中等偏高</span>
+            <span>4-5 小时</span>
+            <span>公式 中</span>
+            <span>图示 高</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>解释为什么广告从固定合约走向按效果、按拍卖自动分配。</p></article>
+          <article><h2>学习目标</h2><ul><li>理解搜索广告产品形态</li><li>掌握位置拍卖与 GSP 的直觉</li><li>比较竞价广告和合约广告</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第2章 eCPM 与计费方式</li><li>第3章广告主层级组织</li></ul></article>
+          <article><h2>全书位置</h2><p>第二部分的核心章之一，直接连接第13章竞价广告技术。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>5.1</td>
+        <td>搜索广告</td>
+        <td>原书 p.55 / PDF 87</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>搜索广告是竞价广告的代表。</td>
+      </tr>
+    
+      <tr>
+        <td>5.1.1</td>
+        <td>搜索广告产品形态</td>
+        <td>原书 p.55 / PDF 87</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>理解 query、关键词、广告位。</td>
+      </tr>
+    
+      <tr>
+        <td>5.1.2</td>
+        <td>搜索广告产品新形式</td>
+        <td>原书 p.57 / PDF 89</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>建立产品演进视角。</td>
+      </tr>
+    
+      <tr>
+        <td>5.1.3</td>
+        <td>搜索广告产品策略</td>
+        <td>原书 p.60 / PDF 92</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>广告放置和策略指标很关键。</td>
+      </tr>
+    
+      <tr>
+        <td>5.1.4</td>
+        <td>产品案例</td>
+        <td>原书 p.62 / PDF 94</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>用于感知实际系统。</td>
+      </tr>
+    
+      <tr>
+        <td>5.2</td>
+        <td>位置拍卖与机制设计</td>
+        <td>原书 p.64 / PDF 96</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>本章最重要的理论段落。</td>
+      </tr>
+    
+      <tr>
+        <td>5.2.1</td>
+        <td>市场保留价</td>
+        <td>原书 p.65 / PDF 97</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>影响平台收益与市场质量。</td>
+      </tr>
+    
+      <tr>
+        <td>5.2.2</td>
+        <td>定价问题</td>
+        <td>原书 p.66 / PDF 98</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>理解 GSP、VCG、第二高价。</td>
+      </tr>
+    
+      <tr>
+        <td>5.2.3</td>
+        <td>价格挤压</td>
+        <td>原书 p.68 / PDF 100</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解拍卖市场风险。</td>
+      </tr>
+    
+      <tr>
+        <td>5.2.4</td>
+        <td>Myerson 最优拍卖</td>
+        <td>原书 p.69 / PDF 101</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>知道理论位置即可。</td>
+      </tr>
+    
+      <tr>
+        <td>5.2.5</td>
+        <td>定价结果示例</td>
+        <td>原书 p.69 / PDF 101</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>用例子校准定价直觉。</td>
+      </tr>
+    
+      <tr>
+        <td>5.3</td>
+        <td>竞价广告网络</td>
+        <td>原书 p.70 / PDF 102</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>展示广告竞价化的重要阶段。</td>
+      </tr>
+    
+      <tr>
+        <td>5.4</td>
+        <td>竞价广告需求方产品</td>
+        <td>原书 p.74 / PDF 106</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>为 DSP 做铺垫。</td>
+      </tr>
+    
+      <tr>
+        <td>5.5</td>
+        <td>竞价广告与合约广告的比较</td>
+        <td>原书 p.77 / PDF 109</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>建立产品谱系。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第5章 5.1 / PDF 87 · 原书核心</div>
+        <h3>搜索广告</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何把用户主动意图转化为广告机会。</dd>
+          <dt>直觉解释</dt><dd>搜索 query 表达明确需求，广告系统可以围绕关键词、相关性和价格做匹配。</dd>
+          <dt>形式表达</dt><dd>query -&gt; ads retrieval -&gt; ranking -&gt; pricing</dd>
+          <dt>例子</dt><dd>搜索“考研培训”时出现的付费搜索结果。</dd>
+          <dt>后续连接</dt><dd>第13章会展开搜索广告系统和广告检索。</dd>
+          <dt>常见误区</dt><dd>把搜索广告理解成普通展示广告，只是位置不同。</dd>
+        </dl>
+        <div class="teach-back">解释为什么搜索广告的意图信号通常更强。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第5章 5.2 / PDF 96 · 原书核心</div>
+        <h3>位置拍卖</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>多个广告主竞争多个展示位置时如何分配和定价。</dd>
+          <dt>直觉解释</dt><dd>位置不同带来的点击率不同，拍卖机制决定谁排在前面以及付多少钱。</dd>
+          <dt>形式表达</dt><dd>GSP、VCG、MRP 都服务于位置拍卖设计</dd>
+          <dt>例子</dt><dd>搜索结果页上方多个广告位的排序和价格。</dd>
+          <dt>后续连接</dt><dd>第13章计价算法与广告放置会深入。</dd>
+          <dt>常见误区</dt><dd>以为出价最高者总是拿最优位置且付自己的出价。</dd>
+        </dl>
+        <div class="teach-back">用两个广告位和三个广告主讲一遍第二高价直觉。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第5章 5.3 / PDF 102 · 原书核心</div>
+        <h3>竞价广告网络</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>展示广告如何从合约走向按效果竞价。</dd>
+          <dt>直觉解释</dt><dd>广告网络汇聚流量和广告主需求，使用竞价和 eCPM 排序提高资源效率。</dd>
+          <dt>形式表达</dt><dd>ADN = inventory aggregation + targeting + auction</dd>
+          <dt>例子</dt><dd>长尾网站把剩余流量接入广告网络。</dd>
+          <dt>后续连接</dt><dd>第13章会讨论广告网络的检索和排序技术。</dd>
+          <dt>常见误区</dt><dd>认为竞价广告只适用于搜索，不适用于展示流量。</dd>
+        </dl>
+        <div class="teach-back">说明广告网络如何解决长尾媒体变现问题。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用搜索关键词广告解释 query、bid term、ad placement。</li><li>用二手车广告网络解释长尾流量变现。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把竞价广告理解为价高者得。</li><li>忽略位置、质量和点击率对排序的影响。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>搜索广告是理解竞价广告的最好入口。</li><li>拍卖机制设计决定平台收益、广告主激励和市场稳定。</li><li>竞价广告和合约广告的差异在于交易方式和风险分配。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch05:0">
+        <span>我能解释 GSP 的基本直觉。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch05:1">
+        <span>我能说出市场保留价的作用。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch05:2">
+        <span>我能比较合约广告和竞价广告的适用场景。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充自动出价、智能广告系列和零售搜索广告。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch05:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch05:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch05:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch05:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-04-contract-advertising.html">← 第4章 合约广告</a>
+        <a href="chapter-06-programmatic-trading-ads.html">第6章 程序化交易广告 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

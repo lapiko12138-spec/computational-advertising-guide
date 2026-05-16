@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch03">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第3章 在线广告产品概览 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第3章 · 原书 p.33-40 · PDF 65-72</p>
+          <h1>在线广告产品概览</h1>
+          <p>从商业产品设计和广告系统接口理解后续产品形态。</p>
+          <div class="chapter-meta">
+            <span>基础</span>
+            <span>1.5-2 小时</span>
+            <span>公式 低</span>
+            <span>图示 高</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>说明广告系统作为商业产品，需要面向广告主、媒体和平台提供哪些接口。</p></article>
+          <article><h2>学习目标</h2><ul><li>理解商业产品设计原则</li><li>识别广告主层级组织</li><li>看懂供需双方接口形态</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第1-2章的广告市场角色</li><li>基础产品/运营概念</li></ul></article>
+          <article><h2>全书位置</h2><p>第二部分开篇，是后续合约、竞价、程序化产品的接口地图。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>3.1</td>
+        <td>商业产品的设计原则</td>
+        <td>原书 p.34 / PDF 66</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>广告系统首先是商业产品。</td>
+      </tr>
+    
+      <tr>
+        <td>3.2</td>
+        <td>广告系统的产品接口</td>
+        <td>原书 p.35 / PDF 67</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>理解广告主和媒体如何接入系统。</td>
+      </tr>
+    
+      <tr>
+        <td>3.2.1</td>
+        <td>广告主层级组织与投放管理</td>
+        <td>原书 p.35 / PDF 67</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>campaign/ad group 等术语会长期出现。</td>
+      </tr>
+    
+      <tr>
+        <td>3.2.2</td>
+        <td>供给方管理接口</td>
+        <td>原书 p.38 / PDF 70</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>媒体侧库存与售卖接口基础。</td>
+      </tr>
+    
+      <tr>
+        <td>3.2.3</td>
+        <td>供需之间多种接口形式</td>
+        <td>原书 p.39 / PDF 71</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>为程序化交易做铺垫。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第3章 3.1 / PDF 66 · 原书核心</div>
+        <h3>商业产品</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>广告系统为什么不能只按用户产品思路设计。</dd>
+          <dt>直觉解释</dt><dd>商业产品直接服务付费客户，需要把目标、预算、投放、报表等业务对象产品化。</dd>
+          <dt>形式表达</dt><dd>广告产品 = 客户目标 + 资源约束 + 可操作接口</dd>
+          <dt>例子</dt><dd>广告主需要设置预算、受众、创意和目标，而不是只上传一张图。</dd>
+          <dt>后续连接</dt><dd>第4-6章的产品形态都是不同商业接口的演化。</dd>
+          <dt>常见误区</dt><dd>认为广告后台只是一个发布广告的表单。</dd>
+        </dl>
+        <div class="teach-back">用一条广告计划解释它为什么需要层级结构。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第3章 3.2.1 / PDF 67 · 原书核心</div>
+        <h3>广告主层级组织</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何管理复杂投放需求。</dd>
+          <dt>直觉解释</dt><dd>账户、广告计划、广告组、创意等层级让预算、定向、出价和素材可被分层管理。</dd>
+          <dt>形式表达</dt><dd>account &gt; campaign &gt; ad group &gt; creative</dd>
+          <dt>例子</dt><dd>一个电商平台按大促、品类、人群拆分广告组。</dd>
+          <dt>后续连接</dt><dd>第5章搜索广告和第15章 DSP 都依赖这种组织方式。</dd>
+          <dt>常见误区</dt><dd>把层级当成 UI 设计，而不是业务控制结构。</dd>
+        </dl>
+        <div class="teach-back">解释 campaign 和 ad group 各适合承载什么决策。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第3章 3.2 / PDF 67-71 · 原书核心</div>
+        <h3>供需接口</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>广告主和媒体如何形成交易。</dd>
+          <dt>直觉解释</dt><dd>供给侧提供库存与流量，需求侧表达预算、目标和出价，接口决定交易效率。</dd>
+          <dt>形式表达</dt><dd>供给接口 + 需求接口 + 交易协议</dd>
+          <dt>例子</dt><dd>直接售卖、广告网络、ADX 都是不同接口复杂度的结果。</dd>
+          <dt>后续连接</dt><dd>第6章程序化交易会把接口进一步实时化。</dd>
+          <dt>常见误区</dt><dd>只关注广告主后台，忽略媒体库存管理。</dd>
+        </dl>
+        <div class="teach-back">画出一个从广告主到媒体的最小投放链路。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>拆解一个信息流广告后台的账户层级。</li><li>对比直接销售和自助投放后台。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把广告产品接口看成纯运营表单。</li><li>忽略供给侧库存和需求侧目标之间的映射。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>广告系统的界面背后是商业对象模型。</li><li>产品接口决定交易效率和市场结构。</li><li>理解层级组织能帮助读懂后续平台产品。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch03:0">
+        <span>我能解释广告计划、广告组、创意的区别。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch03:1">
+        <span>我能说出供给方接口要管理什么。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch03:2">
+        <span>我能把广告系统看成商业产品而非普通后台。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>可以补充现代广告平台中的自动化投放和智能创建，但应标为现代延伸。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch03:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch03:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch03:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch03:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-02-computational-ad-basics.html">← 第2章 计算广告基础</a>
+        <a href="chapter-04-contract-advertising.html">第4章 合约广告 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

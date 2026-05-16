@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch15">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第15章 程序化交易核心技术 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第15章 · 原书 p.272-285 · PDF 304-317</p>
+          <h1>程序化交易核心技术</h1>
+          <p>讲解 ADX 的 cookie 映射和询价优化，以及 DSP 的标签、CTR、点击价值和出价策略。</p>
+          <div class="chapter-meta">
+            <span>较高</span>
+            <span>4 小时</span>
+            <span>公式 中</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答程序化交易中需求方和交易平台各自面临哪些技术挑战。</p></article>
+          <article><h2>学习目标</h2><ul><li>理解 cookie 映射和询价优化</li><li>掌握 DSP 中 CTR 与点击价值估计的关系</li><li>认识出价策略和 SSP 收益优化</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第6章程序化交易</li><li>第11章在线分配</li><li>第14章 CTR</li></ul></article>
+          <article><h2>全书位置</h2><p>第6章产品逻辑的技术展开，连接交易市场与效果优化。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>15.1</td>
+        <td>广告交易平台</td>
+        <td>原书 p.273 / PDF 305</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>ADX 技术挑战。</td>
+      </tr>
+    
+      <tr>
+        <td>15.1.1</td>
+        <td>cookie 映射</td>
+        <td>原书 p.273 / PDF 305</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>跨平台身份对应问题。</td>
+      </tr>
+    
+      <tr>
+        <td>15.1.2</td>
+        <td>询价优化</td>
+        <td>原书 p.277 / PDF 309</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>交易平台成本和效率。</td>
+      </tr>
+    
+      <tr>
+        <td>15.2</td>
+        <td>需求方平台</td>
+        <td>原书 p.278 / PDF 310</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>DSP 是本章重点。</td>
+      </tr>
+    
+      <tr>
+        <td>15.2.1</td>
+        <td>定制化用户标签</td>
+        <td>原书 p.280 / PDF 312</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>数据和建模接口。</td>
+      </tr>
+    
+      <tr>
+        <td>15.2.2</td>
+        <td>DSP 中的点击率预测</td>
+        <td>原书 p.282 / PDF 314</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>第14章在 DSP 中的应用。</td>
+      </tr>
+    
+      <tr>
+        <td>15.2.3</td>
+        <td>点击价值估计</td>
+        <td>原书 p.283 / PDF 315</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>eCPM 的另一半。</td>
+      </tr>
+    
+      <tr>
+        <td>15.2.4</td>
+        <td>出价策略</td>
+        <td>原书 p.284 / PDF 316</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>DSP 收益核心。</td>
+      </tr>
+    
+      <tr>
+        <td>15.3</td>
+        <td>供给方平台</td>
+        <td>原书 p.284 / PDF 316</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解 SSP 收益优化。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第15章 15.1.1 / PDF 305 · 原书核心</div>
+        <h3>cookie 映射</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>不同广告平台如何识别同一用户。</dd>
+          <dt>直觉解释</dt><dd>交易链路中各方有自己的用户标识，需要映射才能使用需求方数据进行决策。</dd>
+          <dt>形式表达</dt><dd>id_A &lt;-&gt; id_B mapping</dd>
+          <dt>例子</dt><dd>ADX 请求里携带的用户标识需要与 DSP 的用户画像对应。</dd>
+          <dt>后续连接</dt><dd>现代隐私环境下这个问题会更复杂。</dd>
+          <dt>常见误区</dt><dd>把身份映射当成简单字段传递。</dd>
+        </dl>
+        <div class="teach-back">解释为什么没有映射就难以做重定向。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第15章 15.1.2 / PDF 309 · 原书核心</div>
+        <h3>询价优化</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>ADX 是否需要向所有 DSP 发询价。</dd>
+          <dt>直觉解释</dt><dd>为了降低成本和延迟，交易平台要预测哪些 DSP 可能出价并赢得拍卖。</dd>
+          <dt>形式表达</dt><dd>call out decision under cost constraint</dd>
+          <dt>例子</dt><dd>一个展示请求只询价最可能有需求的 20 个 DSP。</dd>
+          <dt>后续连接</dt><dd>与第11章在线分配共享约束优化思路。</dd>
+          <dt>常见误区</dt><dd>认为开放市场就必须广播给所有需求方。</dd>
+        </dl>
+        <div class="teach-back">说明询价优化会在收入和成本之间怎样权衡。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第15章 15.2.4 / PDF 316 · 原书核心</div>
+        <h3>DSP 出价策略</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>需求方如何把价值估计变成出价。</dd>
+          <dt>直觉解释</dt><dd>DSP 需要综合 CTR、点击价值、预算和竞价环境决定出价。</dd>
+          <dt>形式表达</dt><dd>bid = function(CTR, value, budget, market)</dd>
+          <dt>例子</dt><dd>同样的用户和广告，在竞争激烈流量上出价策略可能不同。</dd>
+          <dt>后续连接</dt><dd>连接第2章 eCPM 和第14章 CTR。</dd>
+          <dt>常见误区</dt><dd>把出价简单理解为广告主愿付价格。</dd>
+        </dl>
+        <div class="teach-back">用 CTR 和点击价值解释一次 DSP 出价。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用一次重定向请求解释 cookie 映射。</li><li>设计一个只询价部分 DSP 的规则。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>以为程序化交易只有拍卖，没有身份和成本问题。</li><li>把 DSP 出价当作固定价格。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>程序化交易的技术难点来自身份、询价、出价和多方利益。</li><li>DSP 需要同时估计点击率和点击价值。</li><li>ADX 也需要优化服务成本，而不只是撮合拍卖。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch15:0">
+        <span>我能解释 cookie 映射为什么必要。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch15:1">
+        <span>我能说出询价优化优化什么。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch15:2">
+        <span>我能把 CTR、点击价值和出价联系起来。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充隐私沙盒、服务端转化回传、数据洁净室和供应路径优化。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch15:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch15:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch15:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch15:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-14-ctr-prediction.html">← 第14章 点击率预测模型</a>
+        <a href="chapter-16-related-ad-tech.html">第16章 其他广告相关技术 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

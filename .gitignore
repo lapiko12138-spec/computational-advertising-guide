@@ -1,0 +1,5 @@
+output/
+.playwright-cli/
+test-results/
+*.log
+.DS_Store

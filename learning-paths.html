@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-page="paths" data-chapter-id="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>学习路径 · 计算广告学习站</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <section class="page-header">
+        <p class="eyebrow">Learning Paths</p>
+        <h1>学习路径</h1>
+        <p>同一本书可以按系统读书、产品扫盲、算法工程、面试复习等方式进入。所有路径都保留原书章节编号。</p>
+      </section>
+      <section class="section-block">
+        <div class="section-heading"><p class="eyebrow">Dependency Graph</p><h2>章节依赖图</h2></div>
+        <div id="knowledge-graph" class="knowledge-graph" aria-label="章节依赖图"></div>
+      </section>
+      <section class="path-grid">
+          <article class="path-card">
+            <p class="eyebrow">6-8 周，每周 4-6 小时。</p>
+            <h2>系统读书路径</h2>
+            <p>想完整掌握计算广告产品和技术全貌的读者。</p>
+            <div class="path-sequence"><a href='chapters/chapter-01-online-ad-overview.html'>第1章</a><a href='chapters/chapter-02-computational-ad-basics.html'>第2章</a><a href='chapters/chapter-03-ad-products-overview.html'>第3章</a><a href='chapters/chapter-04-contract-advertising.html'>第4章</a><a href='chapters/chapter-05-search-and-auction-ads.html'>第5章</a><a href='chapters/chapter-06-programmatic-trading-ads.html'>第6章</a><a href='chapters/chapter-07-data-processing-and-trading.html'>第7章</a><a href='chapters/chapter-08-feed-and-native-ads.html'>第8章</a><a href='chapters/chapter-09-ad-tech-overview.html'>第9章</a><a href='chapters/chapter-10-foundations.html'>第10章</a><a href='chapters/chapter-11-contract-ad-core-tech.html'>第11章</a><a href='chapters/chapter-12-audience-targeting-tech.html'>第12章</a><a href='chapters/chapter-13-auction-ad-core-tech.html'>第13章</a><a href='chapters/chapter-14-ctr-prediction.html'>第14章</a><a href='chapters/chapter-15-programmatic-core-tech.html'>第15章</a><a href='chapters/chapter-16-related-ad-tech.html'>第16章</a></div>
+            <h3>阶段目标</h3>
+            <ul><li>第1-2章建立收益语言</li><li>第3-8章画出产品谱系</li><li>第9-16章把产品问题落到技术模块</li></ul>
+            <p class="muted">第10章和第14章可二刷；第一次读遇到公式卡住时先保留问题，不要中断全书主线。</p>
+          </article>
+        
+          <article class="path-card">
+            <p class="eyebrow">2-3 周。</p>
+            <h2>产品/运营快速路径</h2>
+            <p>商业化产品、运营、销售和创业者。</p>
+            <div class="path-sequence"><a href='chapters/chapter-01-online-ad-overview.html'>第1章</a><a href='chapters/chapter-02-computational-ad-basics.html'>第2章</a><a href='chapters/chapter-03-ad-products-overview.html'>第3章</a><a href='chapters/chapter-04-contract-advertising.html'>第4章</a><a href='chapters/chapter-05-search-and-auction-ads.html'>第5章</a><a href='chapters/chapter-06-programmatic-trading-ads.html'>第6章</a><a href='chapters/chapter-07-data-processing-and-trading.html'>第7章</a><a href='chapters/chapter-08-feed-and-native-ads.html'>第8章</a><a href='chapters/chapter-16-related-ad-tech.html'>第16章</a></div>
+            <h3>阶段目标</h3>
+            <ul><li>理解广告市场角色</li><li>掌握产品形态演进</li><li>能用术语和技术团队沟通</li></ul>
+            <p class="muted">第10-15章先看章节导读和 Key Takeaways，再按工作需要回看细节。</p>
+          </article>
+        
+          <article class="path-card">
+            <p class="eyebrow">5-7 周。</p>
+            <h2>算法/工程路径</h2>
+            <p>广告系统工程师、算法工程师、数据工程师。</p>
+            <div class="path-sequence"><a href='chapters/chapter-02-computational-ad-basics.html'>第2章</a><a href='chapters/chapter-05-search-and-auction-ads.html'>第5章</a><a href='chapters/chapter-06-programmatic-trading-ads.html'>第6章</a><a href='chapters/chapter-09-ad-tech-overview.html'>第9章</a><a href='chapters/chapter-10-foundations.html'>第10章</a><a href='chapters/chapter-11-contract-ad-core-tech.html'>第11章</a><a href='chapters/chapter-12-audience-targeting-tech.html'>第12章</a><a href='chapters/chapter-13-auction-ad-core-tech.html'>第13章</a><a href='chapters/chapter-14-ctr-prediction.html'>第14章</a><a href='chapters/chapter-15-programmatic-core-tech.html'>第15章</a><a href='chapters/chapter-16-related-ad-tech.html'>第16章</a></div>
+            <h3>阶段目标</h3>
+            <ul><li>先确认优化指标</li><li>再理解系统架构</li><li>最后拆解模型和在线决策</li></ul>
+            <p class="muted">不要跳过第2章、第5章和第6章，否则后面的技术目标会失去商业语境。</p>
+          </article>
+        
+          <article class="path-card">
+            <p class="eyebrow">10-14 天。</p>
+            <h2>面试复习路径</h2>
+            <p>准备广告算法、推荐、商业化产品岗位的读者。</p>
+            <div class="path-sequence"><a href='chapters/chapter-02-computational-ad-basics.html'>第2章</a><a href='chapters/chapter-05-search-and-auction-ads.html'>第5章</a><a href='chapters/chapter-06-programmatic-trading-ads.html'>第6章</a><a href='chapters/chapter-07-data-processing-and-trading.html'>第7章</a><a href='chapters/chapter-09-ad-tech-overview.html'>第9章</a><a href='chapters/chapter-10-foundations.html'>第10章</a><a href='chapters/chapter-12-audience-targeting-tech.html'>第12章</a><a href='chapters/chapter-13-auction-ad-core-tech.html'>第13章</a><a href='chapters/chapter-14-ctr-prediction.html'>第14章</a><a href='chapters/chapter-15-programmatic-core-tech.html'>第15章</a><a href='chapters/chapter-16-related-ad-tech.html'>第16章</a></div>
+            <h3>阶段目标</h3>
+            <ul><li>能讲 eCPM 和计费方式</li><li>能讲 RTB/DSP/ADX/SSP</li><li>能讲 CTR 模型与评测</li></ul>
+            <p class="muted">每章优先复述核心问题、关键术语和一个业务例子。</p>
+          </article>
+        
+          <article class="path-card">
+            <p class="eyebrow">1-2 周。</p>
+            <h2>零基础扫盲路径</h2>
+            <p>对广告业务不熟，但想快速建立直觉的读者。</p>
+            <div class="path-sequence"><a href='chapters/chapter-01-online-ad-overview.html'>第1章</a><a href='chapters/chapter-02-computational-ad-basics.html'>第2章</a><a href='chapters/chapter-03-ad-products-overview.html'>第3章</a><a href='chapters/chapter-04-contract-advertising.html'>第4章</a><a href='chapters/chapter-05-search-and-auction-ads.html'>第5章</a><a href='chapters/chapter-06-programmatic-trading-ads.html'>第6章</a><a href='chapters/chapter-08-feed-and-native-ads.html'>第8章</a><a href='chapters/chapter-09-ad-tech-overview.html'>第9章</a></div>
+            <h3>阶段目标</h3>
+            <ul><li>能解释广告为什么赚钱</li><li>能识别主要广告产品</li><li>能读懂技术章节入口</li></ul>
+            <p class="muted">先不追公式，重点画流程图和角色图。</p>
+          </article>
+        
+          <article class="path-card">
+            <p class="eyebrow">6 周以上。</p>
+            <h2>研究入门路径</h2>
+            <p>对计算广告、机制设计、在线学习、推荐广告研究感兴趣的读者。</p>
+            <div class="path-sequence"><a href='chapters/chapter-02-computational-ad-basics.html'>第2章</a><a href='chapters/chapter-05-search-and-auction-ads.html'>第5章</a><a href='chapters/chapter-10-foundations.html'>第10章</a><a href='chapters/chapter-11-contract-ad-core-tech.html'>第11章</a><a href='chapters/chapter-13-auction-ad-core-tech.html'>第13章</a><a href='chapters/chapter-14-ctr-prediction.html'>第14章</a><a href='chapters/chapter-15-programmatic-core-tech.html'>第15章</a><a href='chapters/chapter-16-related-ad-tech.html'>第16章</a></div>
+            <h3>阶段目标</h3>
+            <ul><li>抽象优化问题</li><li>识别工业约束</li><li>定位可继续读论文的主题</li></ul>
+            <p class="muted">结合原书参考文献阅读，不把站点现代延伸当成原书结论。</p>
+          </article>
+        </section>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

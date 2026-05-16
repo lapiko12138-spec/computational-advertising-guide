@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-page="memory" data-chapter-id="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>学习记忆 · 计算广告学习站</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <section class="page-header">
+        <p class="eyebrow">Local Memory</p>
+        <h1>学习记忆</h1>
+        <p>Checklist、章节复述和笔记会自动保存在当前浏览器。你也可以导出 JSON，或同步到自己的 GitHub 私有 Gist 作为云端备份。</p>
+      </section>
+      <section class="two-column">
+        <div class="panel">
+          <h2>进度概览</h2>
+          <div id="memory-progress"></div>
+        </div>
+        <div class="panel">
+          <h2>本地备份</h2>
+          <div class="memory-actions">
+            <button class="button primary" type="button" data-export-memory>导出 JSON 文件</button>
+            <label class="button file-button">导入 JSON<input type="file" accept="application/json" data-import-memory></label>
+            <button class="button danger" type="button" data-clear-memory>清空本地记忆</button>
+          </div>
+          <textarea id="memory-dump" rows="8" spellcheck="false" placeholder="导出的 JSON 也会显示在这里，便于检查或手动备份。"></textarea>
+        </div>
+      </section>
+      <section class="section-block" id="github-sync">
+        <div class="section-heading">
+          <p class="eyebrow">GitHub Sync</p>
+          <h2>同步到你的 GitHub 私有 Gist</h2>
+        </div>
+        <div class="sync-grid">
+          <label>
+            <span>GitHub token</span>
+            <input type="password" data-sync-token placeholder="需要 gist 权限，只保存在当前浏览器">
+          </label>
+          <label>
+            <span>Gist ID</span>
+            <input type="text" data-sync-gist placeholder="可留空后点击创建私有 Gist">
+          </label>
+        </div>
+        <p class="muted">Token 不会写入仓库，也不会上传到本站代码；它只存在当前浏览器的 localStorage。建议使用只带 gist 权限的 token。</p>
+        <div class="memory-actions">
+          <button class="button" type="button" data-save-sync-config>保存配置</button>
+          <button class="button" type="button" data-create-gist>创建私有 Gist</button>
+          <button class="button primary" type="button" data-push-gist>保存到 GitHub</button>
+          <button class="button" type="button" data-pull-gist>从 GitHub 恢复</button>
+        </div>
+        <p class="sync-status" data-sync-status>尚未配置 GitHub 同步。</p>
+      </section>
+      <section class="section-block">
+        <div class="section-heading"><p class="eyebrow">章节入口</p><h2>继续复述</h2></div>
+        <div id="memory-chapter-list" class="chapter-card-grid"></div>
+      </section>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

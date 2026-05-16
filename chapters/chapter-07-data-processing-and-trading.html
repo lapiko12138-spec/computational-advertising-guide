@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch07">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第7章 数据加工与交易 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第7章 · 原书 p.99-114 · PDF 131-146</p>
+          <h1>数据加工与交易</h1>
+          <p>解释有价值的数据来源、DMP、数据交易、隐私保护和数据安全。</p>
+          <div class="chapter-meta">
+            <span>中等</span>
+            <span>2.5-3.5 小时</span>
+            <span>公式 低</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答广告市场如何把用户行为和属性数据加工成可交易、可使用的商业资产。</p></article>
+          <article><h2>学习目标</h2><ul><li>识别第一方、第二方、第三方数据</li><li>理解 DMP 的产品位置</li><li>认识隐私保护和数据安全约束</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第1章数据资产</li><li>第4章受众定向</li></ul></article>
+          <article><h2>全书位置</h2><p>连接产品逻辑与定向技术，是第12章和第15章的数据前提。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>7.1</td>
+        <td>有价值的数据来源</td>
+        <td>原书 p.100 / PDF 132</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>数据价值来自可提升广告决策。</td>
+      </tr>
+    
+      <tr>
+        <td>7.2</td>
+        <td>数据管理平台</td>
+        <td>原书 p.102 / PDF 134</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>DMP 是全章核心产品。</td>
+      </tr>
+    
+      <tr>
+        <td>7.2.1</td>
+        <td>三方数据划分</td>
+        <td>原书 p.102 / PDF 134</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>第一方、第二方、第三方必须分清。</td>
+      </tr>
+    
+      <tr>
+        <td>7.2.2</td>
+        <td>第一方数据管理平台</td>
+        <td>原书 p.102 / PDF 134</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>广告主和媒体自有数据的使用。</td>
+      </tr>
+    
+      <tr>
+        <td>7.2.3</td>
+        <td>第三方数据管理平台</td>
+        <td>原书 p.103 / PDF 135</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解数据交易生态。</td>
+      </tr>
+    
+      <tr>
+        <td>7.2.4</td>
+        <td>产品案例</td>
+        <td>原书 p.104 / PDF 136</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>看案例即可。</td>
+      </tr>
+    
+      <tr>
+        <td>7.3</td>
+        <td>数据交易的基本过程</td>
+        <td>原书 p.107 / PDF 139</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>了解交易链路。</td>
+      </tr>
+    
+      <tr>
+        <td>7.4</td>
+        <td>隐私保护和数据安全</td>
+        <td>原书 p.109 / PDF 141</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>现代广告技术中更重要。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第7章 7.2.1 / PDF 134 · 原书核心</div>
+        <h3>三方数据</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>不同来源的数据为什么权利、质量和用途不同。</dd>
+          <dt>直觉解释</dt><dd>第一方数据来自自有业务，第二方通常来自合作方，第三方来自外部数据提供者。</dd>
+          <dt>形式表达</dt><dd>first-party / second-party / third-party data</dd>
+          <dt>例子</dt><dd>电商自有购买记录是第一方数据，合作媒体曝光数据可能是第二方数据。</dd>
+          <dt>后续连接</dt><dd>第15章 DSP 会同时使用多方数据做出价。</dd>
+          <dt>常见误区</dt><dd>把所有外部数据都当成同质数据。</dd>
+        </dl>
+        <div class="teach-back">为一个旅游 App 列出三类数据来源。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第7章 7.2 / PDF 134 · 原书核心</div>
+        <h3>DMP</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何管理和使用受众数据。</dd>
+          <dt>直觉解释</dt><dd>DMP 把用户标识、标签、行为和人群包组织起来，供定向、分析和交易使用。</dd>
+          <dt>形式表达</dt><dd>identity + profile + segment + activation</dd>
+          <dt>例子</dt><dd>广告主把 CRM 用户导入 DMP，再做人群扩展投放。</dd>
+          <dt>后续连接</dt><dd>第12章人口属性预测和第15章 DSP 标签依赖此能力。</dd>
+          <dt>常见误区</dt><dd>把 DMP 当成普通数据库，而不看激活场景。</dd>
+        </dl>
+        <div class="teach-back">解释 DMP 和广告投放系统的边界。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第7章 7.4 / PDF 141 · 原书核心</div>
+        <h3>隐私保护与数据安全</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>广告数据为什么不能只从效果角度使用。</dd>
+          <dt>直觉解释</dt><dd>用户标识、行为数据和交易链路都存在隐私与安全风险，产品设计必须受约束。</dd>
+          <dt>形式表达</dt><dd>数据可用性与隐私风险之间的权衡</dd>
+          <dt>例子</dt><dd>第三方数据在程序化交易中被调用，需要控制泄露和滥用。</dd>
+          <dt>后续连接</dt><dd>第16章还会讨论广告安全、去匿名化和隐私保护。</dd>
+          <dt>常见误区</dt><dd>认为数据越开放越能提高效果。</dd>
+        </dl>
+        <div class="teach-back">说出一个广告数据交易中的安全风险。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用电商、资讯媒体和数据公司三方解释数据交易。</li><li>设计一个高价值但高风险的广告数据标签。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把数据管理平台理解成报表平台。</li><li>忽略数据来源和授权差异。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>广告数据的价值来自提高决策，而不是简单堆积。</li><li>DMP 是把数据转化为受众和标签的关键产品。</li><li>隐私与安全是数据交易的硬约束。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch07:0">
+        <span>我能区分第一方、第二方、第三方数据。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch07:1">
+        <span>我能解释 DMP 管理什么。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch07:2">
+        <span>我能说出一个数据交易的隐私风险。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充隐私计算、数据洁净室、设备标识限制等主题，但应独立阅读。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch07:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch07:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch07:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch07:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-06-programmatic-trading-ads.html">← 第6章 程序化交易广告</a>
+        <a href="chapter-08-feed-and-native-ads.html">第8章 信息流与原生广告 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

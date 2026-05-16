@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch04">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第4章 合约广告 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第4章 · 原书 p.41-52 · PDF 73-84</p>
+          <h1>合约广告</h1>
+          <p>解释广告位合约、受众定向和展示量合约的产品逻辑。</p>
+          <div class="chapter-meta">
+            <span>中等</span>
+            <span>2-3 小时</span>
+            <span>公式 低</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答在非实时竞价之前，媒体和广告主如何通过合约售卖广告资源。</p></article>
+          <article><h2>学习目标</h2><ul><li>区分广告位合约和展示量合约</li><li>理解受众定向在合约广告中的作用</li><li>认识流量预测、流量塑形和在线分配</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第3章广告产品接口</li><li>基本广告库存概念</li></ul></article>
+          <article><h2>全书位置</h2><p>从产品逻辑进入带量约束的广告分配，为第11章核心技术做铺垫。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>4.1</td>
+        <td>广告位合约</td>
+        <td>原书 p.42 / PDF 74</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解传统合约售卖形式。</td>
+      </tr>
+    
+      <tr>
+        <td>4.2</td>
+        <td>受众定向</td>
+        <td>原书 p.43 / PDF 75</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>定向思想会在第12章深入展开。</td>
+      </tr>
+    
+      <tr>
+        <td>4.2.1</td>
+        <td>受众定向方法概览</td>
+        <td>原书 p.43 / PDF 75</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>分类框架很重要。</td>
+      </tr>
+    
+      <tr>
+        <td>4.2.2</td>
+        <td>受众定向标签体系</td>
+        <td>原书 p.46 / PDF 78</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>DMP 与标签体系的前置知识。</td>
+      </tr>
+    
+      <tr>
+        <td>4.2.3</td>
+        <td>标签体系的设计思路</td>
+        <td>原书 p.47 / PDF 79</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解标签设计权衡。</td>
+      </tr>
+    
+      <tr>
+        <td>4.3</td>
+        <td>展示量合约</td>
+        <td>原书 p.48 / PDF 80</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>本章核心产品形态。</td>
+      </tr>
+    
+      <tr>
+        <td>4.3.1</td>
+        <td>流量预测</td>
+        <td>原书 p.49 / PDF 81</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>第11章技术依赖。</td>
+      </tr>
+    
+      <tr>
+        <td>4.3.2</td>
+        <td>流量塑形</td>
+        <td>原书 p.50 / PDF 82</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解库存管理策略。</td>
+      </tr>
+    
+      <tr>
+        <td>4.3.3</td>
+        <td>在线分配</td>
+        <td>原书 p.50 / PDF 82</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>第11章会展开算法。</td>
+      </tr>
+    
+      <tr>
+        <td>4.3.4</td>
+        <td>产品案例</td>
+        <td>原书 p.51 / PDF 83</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>用于建立产品感。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第4章 4.1 / PDF 74 · 原书核心</div>
+        <h3>广告位合约</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何直接售卖一个位置或时间段。</dd>
+          <dt>直觉解释</dt><dd>广告主购买确定广告位或时间资源，媒体承诺展示位置。</dd>
+          <dt>形式表达</dt><dd>CPT 常见于广告位合约</dd>
+          <dt>例子</dt><dd>首页顶部 banner 包天售卖。</dd>
+          <dt>后续连接</dt><dd>第11章讨论混合排期系统。</dd>
+          <dt>常见误区</dt><dd>以为合约广告一定没有技术问题。</dd>
+        </dl>
+        <div class="teach-back">解释为什么 CPT 广告不天然需要个性化排序。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第4章 4.3 / PDF 80 · 原书核心</div>
+        <h3>展示量合约</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何售卖指定受众上的一定展示量。</dd>
+          <dt>直觉解释</dt><dd>广告主购买特定受众和数量，系统必须边投放边保证量。</dd>
+          <dt>形式表达</dt><dd>GD = audience + impression guarantee + pacing</dd>
+          <dt>例子</dt><dd>某汽车广告主购买一线城市男性用户 1000 万展示。</dd>
+          <dt>后续连接</dt><dd>第11章在线分配是其技术核心。</dd>
+          <dt>常见误区</dt><dd>只看定向，不看是否能按时完成合约量。</dd>
+        </dl>
+        <div class="teach-back">用库存约束解释展示量合约比广告位合约复杂在哪里。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第4章 4.2.2 / PDF 78 · 原书核心</div>
+        <h3>受众定向标签体系</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何把用户描述成可投放的商业对象。</dd>
+          <dt>直觉解释</dt><dd>标签把复杂用户行为和属性压缩成广告系统可使用的条件。</dd>
+          <dt>形式表达</dt><dd>用户 -&gt; 标签 -&gt; 可购买受众</dd>
+          <dt>例子</dt><dd>汽车兴趣、母婴人群、地域、设备等都可形成标签。</dd>
+          <dt>后续连接</dt><dd>第12章会讨论上下文、主题、行为和人口属性预测。</dd>
+          <dt>常见误区</dt><dd>认为标签越细越好，忽略覆盖率和准确性。</dd>
+        </dl>
+        <div class="teach-back">说出一个标签体系设计时必须权衡的因素。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用一个视频网站首页包天广告对比一个定向 CPM 合约。</li><li>设计一个健身 App 的受众标签。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把合约广告看成落后的简单广告。</li><li>把标签定向看成越细越精确。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>合约广告的难点从卖位置转向卖人群和卖数量。</li><li>受众定向让展示量合约比广告位合约更有效也更复杂。</li><li>在线分配是合约广告技术核心。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch04:0">
+        <span>我能区分 CPT 广告位合约和 CPM 展示量合约。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch04:1">
+        <span>我能解释为什么展示量合约需要流量预测。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch04:2">
+        <span>我能说出标签体系的一项设计风险。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充零售媒体和保量/保 ROI 的混合合约产品。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch04:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch04:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch04:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch04:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-03-ad-products-overview.html">← 第3章 在线广告产品概览</a>
+        <a href="chapter-05-search-and-auction-ads.html">第5章 搜索广告与竞价广告 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

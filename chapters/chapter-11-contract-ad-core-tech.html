@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第11章 合约广告核心技术 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第11章 · 原书 p.181-200 · PDF 213-232</p>
+          <h1>合约广告核心技术</h1>
+          <p>深入讲解合约广告中的排期、担保式投送、流量预测、频次控制和在线分配。</p>
+          <div class="chapter-meta">
+            <span>较高</span>
+            <span>4-5 小时</span>
+            <span>公式 中</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答有合约量约束时，系统如何在未知未来流量下完成投放并优化效果。</p></article>
+          <article><h2>学习目标</h2><ul><li>理解担保式投送系统</li><li>掌握在线分配问题的建模直觉</li><li>认识流量预测和频次控制的支持作用</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第4章合约广告</li><li>第10章优化基础</li></ul></article>
+          <article><h2>全书位置</h2><p>第4章产品逻辑的技术展开，也是后续询价优化的前置框架。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>11.1</td>
+        <td>广告排期系统</td>
+        <td>原书 p.182 / PDF 214</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>了解 CPT 和混合排期。</td>
+      </tr>
+    
+      <tr>
+        <td>11.2</td>
+        <td>担保式投送系统</td>
+        <td>原书 p.183 / PDF 215</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>本章产品技术核心。</td>
+      </tr>
+    
+      <tr>
+        <td>11.2.1</td>
+        <td>流量预测</td>
+        <td>原书 p.185 / PDF 217</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>在线分配依赖预测。</td>
+      </tr>
+    
+      <tr>
+        <td>11.2.2</td>
+        <td>频次控制</td>
+        <td>原书 p.186 / PDF 218</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>广告有效性与用户体验约束。</td>
+      </tr>
+    
+      <tr>
+        <td>11.3</td>
+        <td>在线分配</td>
+        <td>原书 p.188 / PDF 220</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>本章算法核心。</td>
+      </tr>
+    
+      <tr>
+        <td>11.3.1</td>
+        <td>在线分配问题</td>
+        <td>原书 p.188 / PDF 220</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>先理解问题定义。</td>
+      </tr>
+    
+      <tr>
+        <td>11.3.2</td>
+        <td>在线分配问题举例</td>
+        <td>原书 p.190 / PDF 222</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>用例子校准直觉。</td>
+      </tr>
+    
+      <tr>
+        <td>11.3.3</td>
+        <td>极限性能研究</td>
+        <td>原书 p.192 / PDF 224</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理论部分可二刷。</td>
+      </tr>
+    
+      <tr>
+        <td>11.3.4</td>
+        <td>实用优化算法</td>
+        <td>原书 p.194 / PDF 226</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>连接工程实现。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第11章 11.2 / PDF 215 · 原书核心</div>
+        <h3>担保式投送</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何保证广告主买到的量真的送达。</dd>
+          <dt>直觉解释</dt><dd>GD 系统既要满足合约展示量，又要尽量把合适的展示分配给合适广告。</dd>
+          <dt>形式表达</dt><dd>guarantee + pacing + targeting + allocation</dd>
+          <dt>例子</dt><dd>未来 7 天必须向目标人群投完 500 万次展示。</dd>
+          <dt>后续连接</dt><dd>第15章询价优化也借用了量约束优化思想。</dd>
+          <dt>常见误区</dt><dd>只关注点击效果，忽略合约完成率。</dd>
+        </dl>
+        <div class="teach-back">解释为什么担保式投送需要预测未来流量。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第11章 11.3 / PDF 220 · 原书核心</div>
+        <h3>在线分配</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>流量逐次到达时如何决策。</dd>
+          <dt>直觉解释</dt><dd>系统不能提前知道未来所有请求，只能在当前展示到来时决定是否分配给某个合约。</dd>
+          <dt>形式表达</dt><dd>online decision under future uncertainty</dd>
+          <dt>例子</dt><dd>现在来了一个北京用户展示，要不要给汽车合约。</dd>
+          <dt>后续连接</dt><dd>第15章 ADX 询价优化是类似在线决策。</dd>
+          <dt>常见误区</dt><dd>用离线最优思路处理在线问题。</dd>
+        </dl>
+        <div class="teach-back">讲一个当前决策影响未来合约完成的例子。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第11章 11.2.2 / PDF 218 · 原书核心</div>
+        <h3>频次控制</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>为什么不是同一用户看越多次越好。</dd>
+          <dt>直觉解释</dt><dd>过高频次会浪费库存并降低用户体验，频控把效果和用户感受纳入约束。</dd>
+          <dt>形式表达</dt><dd>user-level exposure cap</dd>
+          <dt>例子</dt><dd>同一用户每天最多看到某汽车广告 3 次。</dd>
+          <dt>后续连接</dt><dd>第14章还会讨论智能频次控制。</dd>
+          <dt>常见误区</dt><dd>把频控只当成用户体验规则，不看收益优化。</dd>
+        </dl>
+        <div class="teach-back">解释频控如何影响合约完成。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用演唱会广告合约模拟一周投放节奏。</li><li>用同一用户多次曝光解释频控。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把在线分配想成离线排表。</li><li>只用 CTR 评价担保式投送。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>合约广告技术的核心是量约束下的效果优化。</li><li>在线分配需要同时看当前展示和未来不确定性。</li><li>流量预测与频次控制是投送系统的支撑技术。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch11:0">
+        <span>我能解释 GD 系统需要哪些输入。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch11:1">
+        <span>我能说出在线分配难在哪里。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch11:2">
+        <span>我能说明频控如何影响效果和库存。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充 pacing、预算平滑和实验系统中的约束分流。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch11:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch11:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch11:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch11:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-10-foundations.html">← 第10章 基础知识准备</a>
+        <a href="chapter-12-audience-targeting-tech.html">第12章 受众定向核心技术 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

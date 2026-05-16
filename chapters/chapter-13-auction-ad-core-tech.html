@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch13">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第13章 竞价广告核心技术 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第13章 · 原书 p.220-246 · PDF 252-278</p>
+          <h1>竞价广告核心技术</h1>
+          <p>深入竞价广告计价、搜索广告系统、广告网络和广告检索。</p>
+          <div class="chapter-meta">
+            <span>较高</span>
+            <span>5-6 小时</span>
+            <span>公式 中</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答竞价广告系统如何从查询或定向条件中召回广告并完成计价排序。</p></article>
+          <article><h2>学习目标</h2><ul><li>理解竞价广告计价算法</li><li>掌握搜索广告系统关键模块</li><li>理解布尔检索、相关性检索和语义检索</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第5章搜索与竞价广告</li><li>第10章信息检索</li></ul></article>
+          <article><h2>全书位置</h2><p>第5章产品逻辑的技术实现章，并为第14章排序模型提供候选基础。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>13.1</td>
+        <td>竞价广告计价算法</td>
+        <td>原书 p.220 / PDF 252</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>连接机制设计与工程计价。</td>
+      </tr>
+    
+      <tr>
+        <td>13.2</td>
+        <td>搜索广告系统</td>
+        <td>原书 p.222 / PDF 254</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>搜索广告技术主线。</td>
+      </tr>
+    
+      <tr>
+        <td>13.2.1</td>
+        <td>查询扩展</td>
+        <td>原书 p.223 / PDF 255</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>召回率与相关性权衡。</td>
+      </tr>
+    
+      <tr>
+        <td>13.2.2</td>
+        <td>广告放置</td>
+        <td>原书 p.226 / PDF 258</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>位置和用户体验策略。</td>
+      </tr>
+    
+      <tr>
+        <td>13.3</td>
+        <td>广告网络</td>
+        <td>原书 p.227 / PDF 259</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解展示竞价系统。</td>
+      </tr>
+    
+      <tr>
+        <td>13.4</td>
+        <td>广告检索</td>
+        <td>原书 p.229 / PDF 261</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>本章技术核心。</td>
+      </tr>
+    
+      <tr>
+        <td>13.4.1</td>
+        <td>布尔表达式的检索</td>
+        <td>原书 p.230 / PDF 262</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>定向条件检索。</td>
+      </tr>
+    
+      <tr>
+        <td>13.4.2</td>
+        <td>相关性检索</td>
+        <td>原书 p.234 / PDF 266</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>文本匹配。</td>
+      </tr>
+    
+      <tr>
+        <td>13.4.3</td>
+        <td>基于 DNN 的语义建模</td>
+        <td>原书 p.238 / PDF 270</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>第2版新技术线索。</td>
+      </tr>
+    
+      <tr>
+        <td>13.4.4</td>
+        <td>最近邻语义检索</td>
+        <td>原书 p.241 / PDF 273</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>知道工程目的即可。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第13章 13.1 / PDF 252 · 原书核心</div>
+        <h3>竞价广告计价</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>拍卖结果如何转化为实际扣费。</dd>
+          <dt>直觉解释</dt><dd>计价算法把机制设计中的定价规则落到广告系统中，影响广告主激励与平台收益。</dd>
+          <dt>形式表达</dt><dd>pricing after ranking</dd>
+          <dt>例子</dt><dd>搜索广告排序后，平台根据下一名和质量因素计算扣费。</dd>
+          <dt>后续连接</dt><dd>第5章位置拍卖的工程化。</dd>
+          <dt>常见误区</dt><dd>以为排序和计价是同一个步骤。</dd>
+        </dl>
+        <div class="teach-back">解释为什么广告系统需要单独的计价模块。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第13章 13.4 / PDF 261 · 原书核心</div>
+        <h3>广告检索</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何从海量广告中找出候选。</dd>
+          <dt>直觉解释</dt><dd>投放引擎不能对所有广告逐一打分，必须先用定向条件、关键词或语义召回候选。</dd>
+          <dt>形式表达</dt><dd>retrieval before ranking</dd>
+          <dt>例子</dt><dd>先找出满足地域、关键词和预算的广告，再预测 CTR。</dd>
+          <dt>后续连接</dt><dd>第14章 CTR 排序依赖检索结果。</dd>
+          <dt>常见误区</dt><dd>只关注排序模型，忽略召回质量。</dd>
+        </dl>
+        <div class="teach-back">说明漏召回和误召回分别会造成什么问题。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第13章 13.4.3-13.4.4 / PDF 270-273 · 原书核心</div>
+        <h3>语义检索</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>关键词不完全匹配时如何理解相关性。</dd>
+          <dt>直觉解释</dt><dd>语义模型把查询和广告映射到向量空间，寻找意思相近的候选。</dd>
+          <dt>形式表达</dt><dd>text -&gt; embedding -&gt; nearest neighbor</dd>
+          <dt>例子</dt><dd>搜索“搬家”时召回“货运服务”广告。</dd>
+          <dt>后续连接</dt><dd>现代广告召回和推荐系统会更依赖向量检索。</dd>
+          <dt>常见误区</dt><dd>认为语义检索可以完全替代规则和布尔定向。</dd>
+        </dl>
+        <div class="teach-back">给一个关键词不匹配但语义相关的广告例子。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用一个搜索词模拟关键词扩展。</li><li>用受众定向条件构造布尔表达式。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>只看 CTR 模型，忽略候选召回。</li><li>认为语义模型不需要规则约束。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>竞价广告技术分为计价、检索、排序和投放策略。</li><li>检索质量决定排序模型的上限。</li><li>语义检索解决相关性扩展，但仍需业务约束。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch13:0">
+        <span>我能区分广告检索和广告排序。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch13:1">
+        <span>我能解释查询扩展的收益和风险。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch13:2">
+        <span>我能说出布尔检索与相关性检索的不同。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充 ANN 向量检索、双塔模型和混合召回架构。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch13:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch13:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch13:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch13:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-12-audience-targeting-tech.html">← 第12章 受众定向核心技术</a>
+        <a href="chapter-14-ctr-prediction.html">第14章 点击率预测模型 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

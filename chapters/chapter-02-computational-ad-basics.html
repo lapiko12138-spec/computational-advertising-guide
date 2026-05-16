@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch02">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第2章 计算广告基础 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第2章 · 原书 p.20-32 · PDF 52-64</p>
+          <h1>计算广告基础</h1>
+          <p>把广告效果、计费方式和 eCPM 统一成计算广告的核心问题。</p>
+          <div class="chapter-meta">
+            <span>中等</span>
+            <span>3-4 小时</span>
+            <span>公式 中</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答广告中的计算到底在优化什么，以及常见计费方式如何分配估计责任。</p></article>
+          <article><h2>学习目标</h2><ul><li>掌握 eCPM、CTR、点击价值的关系</li><li>理解 CPC/CPM/CPA/CPT 的差异</li><li>能用约束优化语言描述广告收入问题</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>第1章的三方关系</li><li>基础概率和业务指标概念</li></ul></article>
+          <article><h2>全书位置</h2><p>第一部分的关键章，是后续竞价、CTR、DSP 出价的共同底座。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>2.1</td>
+        <td>广告有效性原理</td>
+        <td>原书 p.21 / PDF 53</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解广告从曝光到转化的阶段。</td>
+      </tr>
+    
+      <tr>
+        <td>2.2</td>
+        <td>互联网广告的技术特点</td>
+        <td>原书 p.23 / PDF 55</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>可衡量、可优化是在线广告区别于线下广告的关键。</td>
+      </tr>
+    
+      <tr>
+        <td>2.3</td>
+        <td>计算广告的核心问题</td>
+        <td>原书 p.24 / PDF 56</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>全书技术问题的抽象入口。</td>
+      </tr>
+    
+      <tr>
+        <td>2.3.1</td>
+        <td>广告收入的分解</td>
+        <td>原书 p.25 / PDF 57</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>eCPM、CTR、点击价值都在这里建立。</td>
+      </tr>
+    
+      <tr>
+        <td>2.3.2</td>
+        <td>结算方式与 eCPM 估计的关系</td>
+        <td>原书 p.26 / PDF 58</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>计费方式背后是供需双方估计责任的切分。</td>
+      </tr>
+    
+      <tr>
+        <td>2.4</td>
+        <td>在线广告相关行业协会</td>
+        <td>原书 p.29 / PDF 61</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>了解行业角色即可。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第2章 2.3.1 / PDF 58 · 原书核心</div>
+        <h3>eCPM</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何量化一次广告展示的期望收入。</dd>
+          <dt>直觉解释</dt><dd>eCPM 把点击概率和点击价值乘在一起，使不同广告候选可比较。</dd>
+          <dt>形式表达</dt><dd>eCPM=\mu(a,u,c)\cdot v(a,u,c)</dd>
+          <dt>例子</dt><dd>一个广告 CTR 低但客单价高，仍可能比高 CTR 低价值广告更值得展示。</dd>
+          <dt>后续连接</dt><dd>第5章竞价、第14章 CTR、第15章 DSP 出价都会用它。</dd>
+          <dt>常见误区</dt><dd>只按 CTR 排序，忽略点击后的价值。</dd>
+        </dl>
+        <div class="teach-back">不用公式解释为什么 eCPM 比 CTR 更适合广告排序。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第2章 2.3.2 / PDF 58-60 · 原书核心</div>
+        <h3>结算方式</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>不同计费方式为什么会改变市场分工。</dd>
+          <dt>直觉解释</dt><dd>CPT、CPM、CPC、CPA 并不是名字差异，而是风险和估计责任在媒体与广告主之间的分配。</dd>
+          <dt>形式表达</dt><dd>计费方式决定谁承担 CTR/CVR 估计风险</dd>
+          <dt>例子</dt><dd>CPC 下媒体更关心 CTR，CPA 下转化估计也被推向供给侧或平台。</dd>
+          <dt>后续连接</dt><dd>第5章比较合约广告和竞价广告时会再次出现。</dd>
+          <dt>常见误区</dt><dd>以为 CPA 一定更先进，而不看可衡量性与反作弊成本。</dd>
+        </dl>
+        <div class="teach-back">解释 CPC 与 CPM 对媒体侧优化目标的影响。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第2章 2.3 / PDF 56-57 · 原书核心</div>
+        <h3>利润优化框架</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>广告系统如何在约束下优化收益。</dd>
+          <dt>直觉解释</dt><dd>每次展示都有收入和成本，同时还受预算、库存、合约量等约束。</dd>
+          <dt>形式表达</dt><dd>\max \sum_i(r_i-q_i)</dd>
+          <dt>例子</dt><dd>合约广告必须满足量，竞价广告要平衡价格、点击率与库存。</dd>
+          <dt>后续连接</dt><dd>第11章在线分配和第15章询价优化都是此框架的具体化。</dd>
+          <dt>常见误区</dt><dd>把优化看成单个广告位排序，不考虑全局约束。</dd>
+        </dl>
+        <div class="teach-back">把一次展示的收益、成本和约束各举一个例子。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid">
+      <article class="formula-card" data-chapter="ch02" data-category="收入优化" data-difficulty="基础" data-source="原书核心">
+        <div class="card-kicker">2.3.1 · 收入优化 · 原书核心</div>
+        <h3>eCPM 收入分解</h3>
+        <div class="math-block">\[eCPM = r(a,u,c)=\mu(a,u,c)\cdot v(a,u,c)\]</div>
+        <p>一次展示的期望收益不是只看会不会点，还要看点击之后的价值。</p>
+        
+        <div class="pill-row"><span class='pill'>CTR</span><span class='pill'>click value</span><span class='pill'>auction-based advertising</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch02" data-category="优化框架" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">2.3 · 优化框架 · 原书核心</div>
+        <h3>广告展示上的利润优化框架</h3>
+        <div class="math-block">\[\max \sum_i (r_i-q_i),\quad s.t.\ \sum_i d_{ik}\le D_k\]</div>
+        <p>计算广告的核心不是单点点击率，而是在业务约束下最大化整体收益。</p>
+        
+        <div class="pill-row"><span class='pill'>GD</span><span class='pill'>online allocation</span><span class='pill'>call out optimization</span></div>
+      </article>
+    </div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用两个广告候选比较 CTR 排序和 eCPM 排序的差异。</li><li>用外卖广告解释点击价值为什么会变化。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把点击率当成广告收益。</li><li>以为计费方式只是合同写法。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>eCPM 是贯穿全书的收益语言。</li><li>计费方式是市场结构，不只是报价单位。</li><li>计算广告问题通常是带约束的收益优化。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch02:0">
+        <span>我能解释 eCPM = CTR × 点击价值。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch02:1">
+        <span>我能比较 CPC、CPM、CPA 的风险分配。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch02:2">
+        <span>我能说出为什么广告排序不能只看点击率。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>可单独补充现代归因和增量实验，但原书本章的核心仍是 eCPM 分解。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch02:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch02:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch02:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch02:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-01-online-ad-overview.html">← 第1章 在线广告综述</a>
+        <a href="chapter-03-ad-products-overview.html">第3章 在线广告产品概览 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

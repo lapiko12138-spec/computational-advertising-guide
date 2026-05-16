@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch10">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第10章 基础知识准备 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第10章 · 原书 p.154-180 · PDF 186-212</p>
+          <h1>基础知识准备</h1>
+          <p>集中补齐信息检索、最优化、统计机器学习、分布式优化和深度学习基础。</p>
+          <div class="chapter-meta">
+            <span>较高</span>
+            <span>5-7 小时</span>
+            <span>公式 高</span>
+            <span>图示 中</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>回答后续广告算法章节需要哪些共同数学和工程基础。</p></article>
+          <article><h2>学习目标</h2><ul><li>理解倒排索引、VSM、TF-IDF</li><li>掌握优化问题的基本语言</li><li>建立统计机器学习和深度学习的连接</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>线性代数、概率、基础机器学习</li><li>第9章系统架构</li></ul></article>
+          <article><h2>全书位置</h2><p>第三部分的工具箱章，是第11-14章算法阅读的主要前置。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>10.1</td>
+        <td>信息检索</td>
+        <td>原书 p.155 / PDF 187</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>广告检索和搜索广告系统基础。</td>
+      </tr>
+    
+      <tr>
+        <td>10.1.1</td>
+        <td>倒排索引</td>
+        <td>原书 p.155 / PDF 187</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>候选召回核心技术。</td>
+      </tr>
+    
+      <tr>
+        <td>10.1.2</td>
+        <td>向量空间模型</td>
+        <td>原书 p.157 / PDF 189</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>相关性计算基础。</td>
+      </tr>
+    
+      <tr>
+        <td>10.2</td>
+        <td>最优化方法</td>
+        <td>原书 p.158 / PDF 190</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>后续模型求解共同语言。</td>
+      </tr>
+    
+      <tr>
+        <td>10.2.1</td>
+        <td>拉格朗日法与凸优化</td>
+        <td>原书 p.159 / PDF 191</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>带约束优化基础。</td>
+      </tr>
+    
+      <tr>
+        <td>10.2.2</td>
+        <td>下降单纯形法</td>
+        <td>原书 p.160 / PDF 192</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>知道适用范围即可。</td>
+      </tr>
+    
+      <tr>
+        <td>10.2.3</td>
+        <td>梯度下降法</td>
+        <td>原书 p.160 / PDF 192</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>模型训练基本方法。</td>
+      </tr>
+    
+      <tr>
+        <td>10.2.4</td>
+        <td>拟牛顿法</td>
+        <td>原书 p.162 / PDF 194</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>为 LR 优化做准备。</td>
+      </tr>
+    
+      <tr>
+        <td>10.3</td>
+        <td>统计机器学习</td>
+        <td>原书 p.167 / PDF 199</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>CTR、定向、主题模型基础。</td>
+      </tr>
+    
+      <tr>
+        <td>10.4</td>
+        <td>统计模型分布式优化框架</td>
+        <td>原书 p.174 / PDF 206</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>理解工业规模训练。</td>
+      </tr>
+    
+      <tr>
+        <td>10.5</td>
+        <td>深度学习</td>
+        <td>原书 p.175 / PDF 207</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>第2版补充重点。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第10章 10.1.1 / PDF 187 · 原书核心</div>
+        <h3>倒排索引</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何在海量文档或广告中快速找到候选。</dd>
+          <dt>直觉解释</dt><dd>倒排索引从词指向包含该词的文档列表，使检索不必逐篇扫描。</dd>
+          <dt>形式表达</dt><dd>term -&gt; posting list</dd>
+          <dt>例子</dt><dd>查询“二手车”时先找到包含相关词的广告集合。</dd>
+          <dt>后续连接</dt><dd>第13章广告检索直接使用检索思想。</dd>
+          <dt>常见误区</dt><dd>把倒排索引理解成普通关键词匹配表。</dd>
+        </dl>
+        <div class="teach-back">用三个文档手写一个倒排索引。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第10章 10.2.1 / PDF 191 · 原书核心</div>
+        <h3>带约束优化</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>为什么广告问题常常不能只最小化一个损失。</dd>
+          <dt>直觉解释</dt><dd>预算、合约量、频次、流量和成本都是约束，优化必须带着这些边界进行。</dd>
+          <dt>形式表达</dt><dd>\min f(x), g(x)\le0, h(x)=0</dd>
+          <dt>例子</dt><dd>GD 要完成合约量，DSP 要在预算内最大化价值。</dd>
+          <dt>后续连接</dt><dd>第11章、15章会把它具体化。</dd>
+          <dt>常见误区</dt><dd>只看目标函数，不写约束。</dd>
+        </dl>
+        <div class="teach-back">给一个广告问题写出目标和两个约束。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第10章 10.3 / PDF 199 · 原书核心</div>
+        <h3>统计机器学习</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>如何从数据中学习可泛化的广告决策。</dd>
+          <dt>直觉解释</dt><dd>机器学习把历史数据中的规律转化为模型，用于定向、预测、排序和出价。</dd>
+          <dt>形式表达</dt><dd>data -&gt; features -&gt; model -&gt; prediction</dd>
+          <dt>例子</dt><dd>用历史曝光点击训练 CTR 模型。</dd>
+          <dt>后续连接</dt><dd>第12章主题/行为定向和第14章 CTR 都依赖。</dd>
+          <dt>常见误区</dt><dd>把机器学习当成单个算法名称。</dd>
+        </dl>
+        <div class="teach-back">解释样本、特征、标签在广告中的对应物。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第10章 10.5 / PDF 207 · 原书核心</div>
+        <h3>深度学习</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>复杂非线性关系如何被模型自动表达。</dd>
+          <dt>直觉解释</dt><dd>深度神经网络通过多层非线性变换学习特征组合和表示。</dd>
+          <dt>形式表达</dt><dd>multi-layer nonlinear representation</dd>
+          <dt>例子</dt><dd>DNN 可学习广告、用户、上下文特征之间复杂交互。</dd>
+          <dt>后续连接</dt><dd>第14章深度学习 CTR 模型会用到。</dd>
+          <dt>常见误区</dt><dd>认为深度学习可以跳过业务特征理解。</dd>
+        </dl>
+        <div class="teach-back">说出 DNN 相比 LR 解决了什么表达问题。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid">
+      <article class="formula-card" data-chapter="ch10" data-category="信息检索" data-difficulty="基础" data-source="原书核心">
+        <div class="card-kicker">10.1.2 · 信息检索 · 原书核心</div>
+        <h3>IDF</h3>
+        <div class="math-block">\[IDF(m)=\log\frac{N}{DF(m)}\]</div>
+        <p>越少见的词，越能区分文档；越常见的词，区分能力越弱。</p>
+        
+        <div class="pill-row"><span class='pill'>TF</span><span class='pill'>VSM</span><span class='pill'>IR</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch10" data-category="优化方法" data-difficulty="中等" data-source="原书核心">
+        <div class="card-kicker">10.2.1 · 优化方法 · 原书核心</div>
+        <h3>带约束优化问题</h3>
+        <div class="math-block">\[\min f(x),\quad g(x)\le 0,\quad h(x)=0\]</div>
+        <p>广告系统的很多问题都不是自由优化，而是在预算、库存、频次、成本下优化。</p>
+        
+        <div class="pill-row"><span class='pill'>constrained optimization</span><span class='pill'>online allocation</span></div>
+      </article>
+    
+      <article class="formula-card" data-chapter="ch10" data-category="优化方法" data-difficulty="基础" data-source="补充理解">
+        <div class="card-kicker">10.2.3 · 优化方法 · 补充理解</div>
+        <h3>梯度下降更新</h3>
+        <div class="math-block">\[x_{t+1}=x_t-\eta\nabla f(x_t)\]</div>
+        <p>沿着让目标函数下降最快的局部方向，一步步移动参数。</p>
+        
+        <div class="pill-row"><span class='pill'>gradient descent</span><span class='pill'>SGD</span><span class='pill'>LR</span></div>
+      </article>
+    </div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用广告检索解释 TF-IDF。</li><li>用 CTR 模型解释梯度下降为什么有用。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>试图一次读懂所有推导，不区分精读和查阅。</li><li>把工具章节当成孤立数学，而不连接广告场景。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>第10章是后半本书的算法工具箱。</li><li>信息检索解释候选怎么来，优化解释模型怎么求，机器学习解释预测怎么做。</li><li>读不懂某个推导时，先定位它属于哪类基础知识。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch10:0">
+        <span>我能解释倒排索引和 VSM 的区别。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch10:1">
+        <span>我能给一个广告优化问题写目标和约束。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch10:2">
+        <span>我能说出 LR、EM、DNN 分别属于哪类基础方法。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>现代延伸可补充 embedding、Transformer、向量检索和参数服务器演进。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch10:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch10:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch10:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch10:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <a href="chapter-09-ad-tech-overview.html">← 第9章 计算广告技术概览</a>
+        <a href="chapter-11-contract-ad-core-tech.html">第11章 合约广告核心技术 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN" data-page="chapter" data-chapter-id="ch01">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>第1章 在线广告综述 · 计算广告学习站</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=desktop-20260516-1120">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../assets/js/book-data.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/components.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/visualizations.js?v=desktop-20260516-1120"></script>
+  <script defer src="../assets/js/app.js?v=desktop-20260516-1120"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button nav-toggle" type="button" data-nav-toggle aria-label="打开章节导航">☰</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span><b>计算广告学习站</b><small>原书对齐 · Feynman 复述</small></span>
+    </a>
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="搜索章节、公式、术语..." autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深色模式">◐</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main id="main" class="content">
+      
+      <article class="chapter-page">
+        <header class="chapter-header">
+          <p class="eyebrow">第1章 · 原书 p.3-19 · PDF 35-51</p>
+          <h1>在线广告综述</h1>
+          <p>从免费模式、流量/数据/影响力资产和在线广告形态进入全书。</p>
+          <div class="chapter-meta">
+            <span>基础</span>
+            <span>2-3 小时</span>
+            <span>公式 低</span>
+            <span>图示 高</span>
+          </div>
+        </header>
+
+        <section class="orientation-grid">
+          <article><h2>本章解决什么问题</h2><p>解释为什么互联网免费产品需要广告，以及在线广告与传统广告的根本差异。</p></article>
+          <article><h2>学习目标</h2><ul><li>区分流量、数据、影响力三类资产</li><li>理解广告是一项商业活动，不只是推荐算法</li><li>建立在线广告主要表现形式的直观图景</li></ul></article>
+          <article><h2>前置知识</h2><ul><li>互联网产品基本概念</li><li>对广告主、媒体、用户三方关系有初步认识</li></ul></article>
+          <article><h2>全书位置</h2><p>全书开门章，负责给后续产品和技术讨论搭建商业背景。</p></article>
+        </section>
+
+        <section class="section-block" id="original-alignment">
+          <div class="section-heading"><p class="eyebrow">原书对齐</p><h2>章节结构与阅读建议</h2></div>
+          <div class="table-wrap"><table class="section-table"><thead><tr><th>小节</th><th>标题</th><th>位置</th><th>模式</th><th>为什么</th></tr></thead><tbody>
+      <tr>
+        <td>1.1</td>
+        <td>免费模式与互联网核心资产</td>
+        <td>原书 p.4 / PDF 36</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>这是理解后向变现的起点。</td>
+      </tr>
+    
+      <tr>
+        <td>1.2</td>
+        <td>大数据与广告的关系</td>
+        <td>原书 p.5 / PDF 37</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>数据为什么能变现，会在后续 DMP、定向、CTR 中反复出现。</td>
+      </tr>
+    
+      <tr>
+        <td>1.3</td>
+        <td>广告的定义与目的</td>
+        <td>原书 p.7 / PDF 39</td>
+        <td><span class="mode mode-精读">精读</span></td>
+        <td>明确广告主、媒体和用户利益平衡。</td>
+      </tr>
+    
+      <tr>
+        <td>1.4</td>
+        <td>在线广告表现形式</td>
+        <td>原书 p.9 / PDF 41</td>
+        <td><span class="mode mode-通读">通读</span></td>
+        <td>建立 banner、搜索、社交、视频等广告形态感知。</td>
+      </tr>
+    
+      <tr>
+        <td>1.5</td>
+        <td>在线广告简史</td>
+        <td>原书 p.15 / PDF 47</td>
+        <td><span class="mode mode-略读">略读</span></td>
+        <td>用于理解产品形态演进，不必背时间线。</td>
+      </tr>
+    </tbody></table></div>
+        </section>
+
+        <section class="section-block" id="concepts">
+          <div class="section-heading"><p class="eyebrow">核心概念</p><h2>按原书位置理解概念</h2></div>
+          <div class="concept-grid">
+      <article class="concept-card">
+        <div class="card-kicker">第1章 1.1 / PDF 36 · 原书核心</div>
+        <h3>免费模式</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>免费服务如何获得收入。</dd>
+          <dt>直觉解释</dt><dd>当商品可以低边际成本传播信息时，前台免费体验和后台商业化可以分离。</dd>
+          <dt>形式表达</dt><dd>后向变现 = 免费产品获取资产 + 商业产品转化资产</dd>
+          <dt>例子</dt><dd>搜索、社交、内容社区提供免费服务，再通过广告变现。</dd>
+          <dt>后续连接</dt><dd>第2章把这种商业化进一步量化为 eCPM。</dd>
+          <dt>常见误区</dt><dd>把免费理解为没有商业模式，而不是另一侧付费。</dd>
+        </dl>
+        <div class="teach-back">用一个你常用的免费 App 解释它可能拥有哪三类可变现资产。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第1章 1.1 / PDF 36 · 原书核心</div>
+        <h3>流量、数据、影响力</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>广告收入来自哪些可变现资产。</dd>
+          <dt>直觉解释</dt><dd>流量提供展示机会，数据提升匹配效率，影响力提升说服和信任。</dd>
+          <dt>形式表达</dt><dd>三类资产共同影响广告效果和价格</dd>
+          <dt>例子</dt><dd>新闻 App 有流量，电商 App 有购买数据，头部创作者有影响力。</dd>
+          <dt>后续连接</dt><dd>第7章会专门展开数据加工与交易。</dd>
+          <dt>常见误区</dt><dd>只把广告价值看成访问量，忽略数据和影响力。</dd>
+        </dl>
+        <div class="teach-back">分别给出一个流量变现、数据变现、影响力变现的例子。</div>
+      </article>
+    
+      <article class="concept-card">
+        <div class="card-kicker">第1章 1.3 / PDF 39 · 原书核心</div>
+        <h3>在线广告的三方平衡</h3>
+        <dl class="concept-dl">
+          <dt>它解决什么问题</dt><dd>广告系统为什么不能只对广告主或媒体一方最优。</dd>
+          <dt>直觉解释</dt><dd>可持续广告产品需要同时考虑广告主效果、媒体收益和用户体验。</dd>
+          <dt>形式表达</dt><dd>广告市场 = 需求方 + 供给方 + 用户注意力</dd>
+          <dt>例子</dt><dd>强行塞满广告会短期增收，但会伤害用户和媒体长期价值。</dd>
+          <dt>后续连接</dt><dd>后续排序、定价、频控和原生广告都围绕这个平衡。</dd>
+          <dt>常见误区</dt><dd>认为广告系统只要最大化点击率就足够。</dd>
+        </dl>
+        <div class="teach-back">解释为什么高 CTR 但低用户满意度的广告不一定是好广告。</div>
+      </article>
+    </div>
+        </section>
+
+        <section class="section-block" id="formulas">
+          <div class="section-heading"><p class="eyebrow">公式/定义</p><h2>本章公式卡片</h2></div>
+          <div class="formula-grid"><p class='empty-note'>本章没有核心公式卡，重点放在概念、产品结构或系统流程。</p></div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <h2>例子与类比</h2>
+            <ul class="rich-list"><li>用公众号软文和展示广告对比影响力变现与流量变现。</li><li>用搜索广告说明用户意图如何影响广告价值。</li></ul>
+          </div>
+          <div class="panel">
+            <h2>常见误区</h2>
+            <ul class="rich-list warning-list"><li>把在线广告等同于网页横幅广告。</li><li>把数据价值理解为越多越好，而不是能否提升决策。</li></ul>
+          </div>
+        </section>
+
+        <section class="section-block" id="takeaways">
+          <div class="section-heading"><p class="eyebrow">Key Takeaways</p><h2>读完本章必须留下的东西</h2></div>
+          <ul class="takeaway-list"><li>免费互联网产品背后通常有后向变现体系。</li><li>在线广告的本质是商业活动和技术系统的结合。</li><li>后续所有算法都要回到三方利益平衡中理解。</li></ul>
+        </section>
+
+        <section class="section-block" id="checklist">
+          <div class="section-heading"><p class="eyebrow">Checklist</p><h2>理解检查</h2></div>
+          <div class="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch01:0">
+        <span>我能说清流量、数据、影响力的区别。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch01:1">
+        <span>我能解释在线广告和传统广告至少两个差异。</span>
+      </label>
+    
+      <label class="check-item">
+        <input type="checkbox" data-checklist data-key="ch01:2">
+        <span>我能用三方关系解释为什么广告不能只追求点击。</span>
+      </label>
+    </div>
+        </section>
+
+        <section class="section-block modern-note" id="modern">
+          <div class="section-heading"><p class="eyebrow">现代延伸</p><h2>不属于原书正文</h2></div>
+          <p>以下内容只用于帮助把原书问题连接到后续行业变化，不混入原书观点。</p>
+          <ul><li>用今天的信息流、短视频和内容电商重新观察第1章的广告表现形式，但不要替代原书定义。</li></ul>
+        </section>
+
+        <section class="section-block" id="memory">
+          <div class="section-heading"><p class="eyebrow">Feynman 复述</p><h2>写给未来的自己</h2></div>
+          <div class="memory-grid">
+            <label><span>用自己的话解释本章核心问题。</span><textarea data-memory-key="ch01:0" rows="5"></textarea></label><label><span>不用公式解释一个关键概念。</span><textarea data-memory-key="ch01:1" rows="5"></textarea></label><label><span>举一个你自己的广告产品例子。</span><textarea data-memory-key="ch01:2" rows="5"></textarea></label><label><span>写出你仍然卡住的地方。</span><textarea data-memory-key="ch01:3" rows="5"></textarea></label>
+          </div>
+        </section>
+
+        
+      <nav class="prev-next">
+        <span></span>
+        <a href="chapter-02-computational-ad-basics.html">第2章 计算广告基础 →</a>
+      </nav>
+    
+      </article>
+    
+    </main>
+    <aside class="toc-panel" id="page-toc"></aside>
+  </div>
+</body>
+</html>
